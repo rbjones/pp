@@ -21,6 +21,9 @@ all: xpp.ldd daz.ldd list testreport
 clean:
 	-rm *ldd
 
+cleanall: clean
+	for d in pptex dev hol zed daz; do cd $$d; pwd; make -f $$d.mkf clean; cd ..; done
+
 rebuild: clean all
 
 pptex.ldd:

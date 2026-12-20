@@ -49,6 +49,9 @@
 *.toc
 *.ttd
 *.ttd0
+# Python bytecode.
+__pycache__/
+*.py[cod]
 # Files whose names begin with numbers are all generated:
 **/[0-9]*
 */*/[0-9]*
