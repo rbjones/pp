@@ -69,4 +69,16 @@ Only DTDs compiled into the HOL database are listed in the table.
 | 61 | [dtd119](dtd119.pp) | Quantifier Elimination Toolkit: Detailed Design | [imp115](imp115.pp) |
 | 62 | [dtd116](dtd116.pp) | Detailed Design: Theory of Real Numbers | [imp119](imp119.pp) |
 
-Not compiled into the HOL database: `dtd013`, `dtd017`, `dtd018`, `dtd035`, `dtd099`, `dtd100`, `dtd106`.
+## Not compiled into the HOL database
+
+These DTDs are not part of the HOL database compilation sequence above.
+
+| DTD | Title |
+| --- | --- |
+| [dtd013](dtd013.pp) | Detailed Design of the Module Test Harness |
+| [dtd017](dtd017.pp) | SLRP Parser Generator |
+| [dtd018](dtd018.pp) | Detailed Design for SLRP Parser Driver |
+| [dtd035](dtd035.pp) | Detailed Design for Theory Design Support Tools |
+| [dtd099](dtd099.pp) | Detailed Design of the UNIX Interface for ProofPower under Solaris 2 |
+| [dtd100](dtd100.pp) | Design of Document Handling Commands |
+| [dtd106](dtd106.pp) | Detailed Design of Arithmetic Proof Procedures For Z |

@@ -139,8 +139,20 @@ def generate(directory: Path, output: Path) -> None:
             Path(source_name).stem
             for source_name in sources
             if source_name.startswith("dtd")
-        }
+        },
+        key=lambda name: int(name[3:]),
     )
+    not_compiled_rows = []
+    for name in not_compiled:
+        path = files[name]
+        title = extract_title(path)
+        if title is None:
+            missing.append(path.name)
+            title_text = "*Title not found*"
+        else:
+            title_text = markdown_title(title)
+        not_compiled_rows.append(f"| [{name}]({path.name}) | {title_text} |")
+
     lines = [
         "# DTD Contents",
         "",
@@ -157,9 +169,13 @@ def generate(directory: Path, output: Path) -> None:
     ]
     if not_compiled:
         lines.extend([
-            "Not compiled into the HOL database: "
-            + ", ".join(f"`{name}`" for name in not_compiled)
-            + ".",
+            "## Not compiled into the HOL database",
+            "",
+            "These DTDs are not part of the HOL database compilation sequence above.",
+            "",
+            "| DTD | Title |",
+            "| --- | --- |",
+            *not_compiled_rows,
             "",
         ])
     output.write_text("\n".join(lines), encoding="utf-8")
@@ -170,7 +186,7 @@ def generate(directory: Path, output: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Generate a Markdown table associating dtd??? sources with their titles."
+        description="Generate a makefile-ordered index of HOL DTDs and their titles."
     )
     parser.add_argument(
         "directory",

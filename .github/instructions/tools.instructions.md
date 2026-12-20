@@ -1,3 +1,5 @@
+# AI Toolkit Instructions
+
 ---
 description: AI Toolkit provides tools for AI/Agent app development
 applyTo: '**'
